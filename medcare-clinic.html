@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MedCare Clinic — Book Your Appointment</title>
+<style>
+/* ============== RESET & BASE ============== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#0f172a;background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ============== NAVBAR ============== */
+.navbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;height:4rem;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.125rem;color:#0f172a;cursor:pointer}
+.logo-mark{width:2.25rem;height:2.25rem;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#0284c7);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.nav-links{display:none;gap:.25rem;font-size:.875rem;font-weight:500;color:#475569}
+.nav-links a{padding:.5rem .75rem;border-radius:8px;transition:all .15s}
+.nav-links a:hover{background:#f1f5f9;color:#0f172a}
+.nav-cta{padding:.5rem 1rem;border-radius:8px;font-size:.875rem;font-weight:600;transition:all .15s}
+.btn-admin{border:1px solid #cbd5e1;color:#334155;background:#fff}
+.btn-admin:hover{background:#f8fafc}
+.btn-dashboard{background:#0f172a;color:#fff}
+.btn-dashboard:hover{background:#1e293b}
+@media(min-width:768px){.nav-links{display:flex}}
+
+/* ============== LAYOUT ============== */
+main{flex:1}
+.container{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.section{padding:5rem 0}
+.section-head{text-align:center;max-width:42rem;margin:0 auto 3rem}
+.eyebrow{font-size:.75rem;font-weight:600;color:#0d9488;letter-spacing:.15em}
+.section-title{margin-top:.5rem;font-size:clamp(1.875rem,3.5vw,2.5rem);font-weight:700;color:#0f172a;letter-spacing:-.02em;line-height:1.1}
+.section-sub{margin-top:.75rem;color:#475569}
+
+/* ============== HERO ============== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f0fdfa,#f0f9ff,#fff);padding:6rem 0}
+.hero::before{content:"";position:absolute;inset:0;opacity:.4;pointer-events:none;background:radial-gradient(circle at 20% 20%,rgba(20,184,166,.15),transparent 40%),radial-gradient(circle at 80% 60%,rgba(14,165,233,.15),transparent 40%);z-index:0}
+.hero-inner{position:relative;display:grid;grid-template-columns:1fr;gap:3rem;align-items:center}
+@media(min-width:1024px){.hero-inner{grid-template-columns:1fr 1fr}}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.25rem .75rem;border-radius:9999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);color:#0d9488;font-size:.75rem;font-weight:600;ring:1px solid #5eead4}
+.hero-badge .dot{width:.5rem;height:.5rem;border-radius:9999px;background:#10b981;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.hero h1{margin-top:1.25rem;font-size:clamp(2.25rem,5vw,3.75rem);font-weight:800;color:#0f172a;letter-spacing:-.03em;line-height:1.05}
+.hero h1 .grad{background:linear-gradient(90deg,#0d9488,#0369a1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:1.25rem;font-size:1.125rem;color:#475569;max-width:36rem}
+.hero-cta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.btn-primary{padding:.875rem 1.5rem;border-radius:12px;background:linear-gradient(90deg,#0d9488,#0369a1);color:#fff;font-weight:600;box-shadow:0 10px 15px -3px rgba(13,148,136,.25);transition:all .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 25px -5px rgba(13,148,136,.35)}
+.btn-ghost{padding:.875rem 1.5rem;border-radius:12px;background:#fff;color:#334155;font-weight:600;box-shadow:inset 0 0 0 1px #e2e8f0;transition:all .15s}
+.btn-ghost:hover{background:#f8fafc}
+.hero-stats{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:19rem}
+.stat-num{font-size:1.5rem;font-weight:700;color:#0f172a}
+.stat-lbl{font-size:.75rem;color:#64748b;margin-top:.125rem}
+.hero-card{position:relative;max-width:28rem;margin:0 auto;transform:rotate(3deg)}
+.hero-card-inner{background:#fff;border-radius:24px;padding:2rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 50px -12px rgba(13,148,136,.15);background:linear-gradient(135deg,#14b8a6,#0284c7);padding:.25rem}
+.hero-card-inner > *{background:#fff;border-radius:20px;padding:2rem}
+.hero-card-head .kicker{font-size:.75rem;font-weight:600;color:#0d9488;letter-spacing:.15em}
+.hero-card-head .title{margin-top:.5rem;font-size:1.5rem;font-weight:700;color:#0f172a}
+.hero-card-head .sub{font-size:.875rem;color:#64748b}
+.hero-card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1rem}
+.hero-card-grid div{aspect-ratio:1;border-radius:16px;background:linear-gradient(135deg,#f8fafc,#f1f5f9);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.hero-card-foot{display:flex;justify-content:space-between;font-size:.75rem;color:#64748b;margin-top:1rem}
+.float-chip{position:absolute;bottom:-1rem;left:-1rem;background:#fff;border-radius:16px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1);padding:1rem;display:flex;gap:.75rem;align-items:center;animation:none}
+.float-chip .ic{width:2.5rem;height:2.5rem;border-radius:12px;background:#d1fae5;display:flex;align-items:center;justify-content:center;color:#059669}
+.float-chip .t{font-weight:700;font-size:.875rem;color:#0f172a}
+.float-chip .s{font-size:.75rem;color:#64748b}
+
+/* ============== SERVICES ============== */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.svc{position:relative;background:#fff;border-radius:16px;padding:1.5rem;box-shadow:inset 0 0 0 1px #e2e8f0;transition:all .3s}
+.svc:hover{box-shadow:0 20px 25px -5px rgba(0,0,0,.1);transform:translateY(-4px);box-shadow:inset 0 0 0 1px #5eead4}
+.svc-ic{width:3.5rem;height:3.5rem;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.svc h3{margin-top:1.25rem;font-size:1.125rem;font-weight:700;color:#0f172a}
+.svc p{margin-top:.5rem;font-size:.875rem;color:#475569;line-height:1.6}
+.svc-foot{margin-top:1.25rem;display:flex;justify-content:space-between;align-items:center}
+.svc-price{font-size:.875rem;font-weight:700;color:#0f172a}
+.svc-link{font-size:.875rem;font-weight:600;color:#0d9488}
+
+/* ============== TEAM ============== */
+.team-bg{background:#f8fafc}
+.doctor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.doctor{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:inset 0 0 0 1px #e2e8f0;transition:all .2s}
+.doctor:hover{box-shadow:0 20px 25px -5px rgba(0,0,0,.1)}
+.doc-avatar{width:5rem;height:5rem;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.25rem;font-weight:700;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.doc-name{margin-top:1.25rem;font-weight:700;color:#0f172a}
+.doc-spec{margin-top:.25rem;font-size:.75rem;font-weight:600;color:#0d9488}
+.doc-qual{margin-top:.75rem;font-size:.875rem;color:#475569}
+.doc-meta{margin-top:1rem;padding-top:1rem;border-top:1px solid #f1f5f9;display:flex;flex-direction:column;gap:.375rem;font-size:.75rem;color:#64748b}
+.doc-meta .pin,.doc-meta .id{display:flex;gap:.5rem;align-items:flex-start}
+
+/* ============== BOOKING ============== */
+.booking-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+@media(min-width:1024px){.booking-grid{grid-template-columns:1fr 2fr}}
+.esewa-card{background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px #e2e8f0;overflow:hidden;position:sticky;top:6rem}
+.esewa-head{background:linear-gradient(135deg,#10b981,#0d9488);padding:1.25rem 1.5rem;color:#fff}
+.esewa-head-row{display:flex;align-items:center;gap:.5rem}
+.esewa-head-row .mark{width:2rem;height:2rem;border-radius:8px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700}
+.esewa-head-row .t{font-weight:700}
+.esewa-head-row .s{font-size:.75rem;color:#d1fae5}
+.esewa-body{padding:1.5rem}
+.qr-wrap{background:#fff;padding:.75rem;border-radius:12px;box-shadow:inset 0 0 0 1px #e2e8f0}
+.qr-img{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #f1f5f9}
+.esewa-id-box{margin-top:1.25rem;background:#f8fafc;border-radius:12px;padding:1rem}
+.esewa-id-box .lbl{font-size:.75rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.1em}
+.esewa-id-box .val{margin-top:.25rem;font-size:1.5rem;font-weight:800;color:#0f172a;letter-spacing:-.02em}
+.esewa-steps{margin-top:1.25rem;display:flex;flex-direction:column;gap:.5rem;font-size:.875rem;color:#475569}
+.esewa-steps li{display:flex;gap:.5rem}
+.esewa-steps .n{font-weight:700;color:#0d9488}
+
+/* ============== FORM ============== */
+.form-card{background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px #e2e8f0;padding:2rem}
+.form-row{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:640px){.form-row{grid-template-columns:1fr 1fr}}
+.form-full{display:block}
+.form-lbl{display:block;font-size:.875rem;font-weight:600;color:#334155;margin-bottom:.375rem}
+.form-lbl req{color:#e11d48}
+.input,.select{width:100%;padding:.625rem 1rem;border-radius:12px;background:#fff;color:#0f172a;box-shadow:inset 0 0 0 1px #e2e8f0;outline:none;transition:all .15s}
+.input:focus,.select:focus{box-shadow:inset 0 0 0 2px #14b8a6}
+.input.err,.select.err{box-shadow:inset 0 0 0 1px #fda4af;box-shadow:inset 0 0 0 2px #fda4af}
+.err-txt{margin-top:.25rem;display:block;font-size:.75rem;color:#e11d48;font-weight:500}
+.file-box{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:12px;box-shadow:inset 0 0 0 1px #e2e8f0;transition:all .15s;cursor:pointer;position:relative}
+.file-box:hover{background:#f8fafc}
+.file-box.has-file{box-shadow:inset 0 0 0 1px #5eead4;background:rgba(20,184,166,.05)}
+.file-box.err{background:rgba(254,202,202,.2);box-shadow:inset 0 0 0 1px #fda4af}
+.file-box .ic{width:2.5rem;height:2.5rem;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;flex-shrink:0}
+.file-box.has-file .ic{color:#0d9488}
+.file-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file-info .name{font-size:.875rem;font-weight:600;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-info .size{font-size:.75rem;color:#64748b}
+.submit-btn{width:100%;padding:.875rem;border-radius:12px;background:linear-gradient(90deg,#0d9488,#0369a1);color:#fff;font-weight:600;box-shadow:0 10px 15px -3px rgba(13,148,136,.25);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 15px 25px -5px rgba(13,148,136,.35)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.spinner{width:1.25rem;height:1.25rem;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.form-disclaimer{text-align:center;font-size:.75rem;color:#64748b;margin-top:1rem}
+
+.alert{padding:.75rem 1rem;border-radius:12px;font-size:.875rem;display:flex;gap:.5rem;align-items:flex-start}
+.alert-err{background:#fff1f2;color:#9f1239;box-shadow:inset 0 0 0 1px #fecaca}
+.alert-err svg{flex-shrink:0;margin-top:2px}
+
+/* ============== SUCCESS PAGE ============== */
+.success-wrap{max-width:42rem;margin:0 auto;padding:4rem 1.5rem}
+.success-card{background:#fff;border-radius:16px;box-shadow:0 25px 50px -12px rgba(0,0,0,.15);overflow:hidden}
+.success-head{background:linear-gradient(135deg,#10b981,#0d9488);padding:2.5rem 2rem;text-align:center;color:#fff}
+.success-head .ring{width:4rem;height:4rem;margin:0 auto 1rem;border-radius:9999px;background:rgba(255,255,255,.2);box-shadow:0 0 0 4px rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+.success-head h1{font-size:1.875rem;font-weight:700;letter-spacing:-.02em}
+.success-head p{margin-top:.5rem;color:#d1fae5}
+.success-body{padding:2rem;text-align:center}
+.success-body .lbl{color:#475569}
+.appt-id{margin:.5rem 0 1.5rem;font-size:3.5rem;font-weight:800;color:#0f172a;background:#f8fafc;display:inline-block;padding:1rem 1.5rem;border-radius:12px;box-shadow:inset 0 0 0 2px dashed #5eead4;letter-spacing:-.02em}
+.warning{margin:0 auto 2rem;max-width:28rem;font-size:.875rem;color:#475569}
+.warning .icon{margin-right:.25rem}
+
+/* ============== ADMIN LOGIN ============== */
+.admin-shell{min-height:calc(100vh - 4rem);display:flex;align-items:center;justify-content:center;padding:3rem 1rem;background:linear-gradient(135deg,#0f172a,#1e293b,#134e4a);position:relative;overflow:hidden}
+.admin-shell::before{content:"";position:absolute;inset:0;opacity:.3;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(20,184,166,.3),transparent 40%),radial-gradient(circle at 70% 70%,rgba(14,165,233,.25),transparent 40%);z-index:0}
+.admin-card{position:relative;width:100%;max-width:28rem;background:#fff;border-radius:16px;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);padding:2rem}
+.admin-back{color:#cbd5e1;font-size:.875rem;margin-bottom:1.5rem;display:inline-flex;align-items:center;gap:.375rem;transition:color .15s}
+.admin-back:hover{color:#fff}
+.admin-logo{width:3.5rem;height:3.5rem;margin:0 auto 1rem;border-radius:16px;background:linear-gradient(135deg,#0d9488,#0369a1);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 15px -3px rgba(13,148,136,.3)}
+.admin-title{text-align:center;margin-top:1rem;font-size:1.5rem;font-weight:700;color:#0f172a}
+.admin-sub{text-align:center;margin-top:.25rem;font-size:.875rem;color:#64748b}
+.admin-hint{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid #f1f5f9;text-align:center;font-size:.75rem;color:#64748b}
+.admin-hint code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;color:#334155}
+
+/* ============== ADMIN DASHBOARD ============== */
+.dash{min-height:calc(100vh - 4rem);background:#f8fafc}
+.dash-head{background:#fff;border-bottom:1px solid #e2e8f0}
+.dash-head-inner{max-width:1280px;margin:0 auto;padding:1.25rem 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.dash-title{font-size:1.5rem;font-weight:700;color:#0f172a;letter-spacing:-.02em}
+.dash-sub{font-size:.875rem;color:#64748b}
+.dash-actions{display:flex;gap:.5rem}
+.btn-back{padding:.5rem 1rem;border-radius:8px;font-size:.875rem;font-weight:600;color:#334155;background:transparent;transition:background .15s}
+.btn-back:hover{background:#f1f5f9}
+.btn-logout{padding:.5rem 1rem;border-radius:8px;background:#e11d48;color:#fff;font-size:.875rem;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05);display:inline-flex;align-items:center;gap:.375rem;transition:background .15s}
+.btn-logout:hover{background:#be123c}
+.dash-body{max-width:1280px;margin:0 auto;padding:2rem 1.5rem}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.stat{background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px #e2e8f0;padding:1.25rem;display:flex;gap:1rem;align-items:center}
+.stat-icon{width:3rem;height:3rem;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.25rem;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.stat-lbl{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#64748b}
+.stat-val{font-size:1.5rem;font-weight:800;color:#0f172a;margin-top:.125rem}
+.dash-panel{background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px #e2e8f0;overflow:hidden}
+.dash-toolbar{padding:1rem;border-bottom:1px solid #e2e8f0;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:.25rem;background:#f1f5f9;padding:.25rem;border-radius:8px}
+.tab{padding:.375rem .75rem;border-radius:6px;font-size:.875rem;font-weight:600;color:#475569;transition:all .15s}
+.tab.active{background:#fff;color:#0f172a;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tab:hover:not(.active){color:#0f172a}
+.search{padding:.5rem 1rem .5rem 2.25rem;border-radius:8px;box-shadow:inset 0 0 0 1px #e2e8f0;outline:none;font-size:.875rem;width:16rem;max-width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:.75rem center}
+.table-wrap{overflow-x:auto}
+table{width:100%;font-size:.875rem;border-collapse:collapse}
+th{background:#f8fafc;color:#475569;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600;padding:1rem;text-align:left}
+td{padding:.75rem 1rem;border-top:1px solid #f1f5f9}
+tr:hover td{background:rgba(248,250,252,.7)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.patient{font-weight:600;color:#0f172a}
+.patient .meta{font-size:.75rem;color:#64748b;font-weight:400}
+.thumb{width:2.5rem;height:2.5rem;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px #e2e8f0;cursor:pointer;position:relative;transition:all .15s}
+.thumb:hover{box-shadow:inset 0 0 0 2px #14b8a6}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb-fallback{width:2.5rem;height:2.5rem;border-radius:8px;background:#f1f5f9;box-shadow:inset 0 0 0 1px #e2e8f0;display:flex;align-items:center;justify-content:center;color:#94a3b8}
+.badge{display:inline-flex;align-items:center;gap:.375rem;padding:.25rem .625rem;border-radius:9999px;font-size:.75rem;font-weight:600;box-shadow:inset 0 0 0 1px}
+.badge-pending{background:#fef3c7;color:#92400e;box-shadow:inset 0 0 0 1px #fde68a}
+.badge-approved,.badge-booked{background:#d1fae5;color:#065f46;box-shadow:inset 0 0 0 1px #6ee7b7}
+.badge-rejected{background:#ffe4e6;color:#9f1239;box-shadow:inset 0 0 0 1px #fda4af}
+.badge .dot{width:.375rem;height:.375rem;border-radius:9999px}
+.row-action{display:inline-flex;gap:.375rem}
+.act-btn{padding:.375rem .625rem;border-radius:8px;font-size:.75rem;font-weight:600;color:#fff;display:inline-flex;align-items:center;gap:.25rem;transition:all .15s}
+.act-btn:disabled{opacity:.4;cursor:not-allowed}
+.act-approve{background:#059669}
+.act-approve:hover:not(:disabled){background:#047857}
+.act-reject{background:#e11d48}
+.act-reject:hover:not(:disabled){background:#be123c}
+.act-spinner{width:.75rem;height:.75rem;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+.empty{text-align:center;padding:4rem 1rem;color:#64748b}
+.empty .icon{font-size:2.5rem;margin-bottom:.5rem}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.8);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.lightbox-card{background:#fff;border-radius:16px;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);max-width:42rem;width:100%;overflow:hidden;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.lightbox-head{padding:1.25rem 1.25rem 1rem;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:flex-start}
+.lightbox-head .kicker{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#64748b}
+.lightbox-head .name{font-weight:700;color:#0f172a;margin-top:.125rem}
+.lightbox-close{width:2.25rem;height:2.25rem;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#64748b;transition:all .15s}
+.lightbox-close:hover{background:#f1f5f9;color:#0f172a}
+.lightbox-img{padding:1rem;background:#f8fafc;max-height:70vh;overflow:auto}
+.lightbox-img img{width:100%;border-radius:8px}
+
+/* ============== FOOTER ============== */
+.footer{background:#0f172a;color:#cbd5e1;margin-top:5rem}
+.footer-grid{max-width:1280px;margin:0 auto;padding:3rem 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem}
+.footer h4{color:#fff;font-weight:600;margin-bottom:.75rem}
+.footer p,.footer div{font-size:.875rem;color:#94a3b8}
+.footer .col1 .logo-mark{background:linear-gradient(135deg,#14b8a6,#0284c7)}
+.footer .col1 .logo{color:#fff}
+.footer-bottom{border-top:1px solid #1e293b;padding:1rem;text-align:center;font-size:.75rem;color:#64748b}
+
+/* ============== UTIL ============== */
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- ============== NAVBAR ============== -->
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="navigate('/')">
+      <div class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l-3 4H4l4 3-2 7 6-4 6 4-2-7 4-3h-5z"/></svg>
+      </div>
+      <span>MedCare<span style="color:#0d9488">+</span></span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/">Home</a>
+      <a href="#/#services">Services</a>
+      <a href="#/#team">Team</a>
+      <a href="#/#booking">Book</a>
+    </nav>
+    <button class="nav-cta" id="navCta" onclick="goAdmin()">Admin</button>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer" id="footer">
+  <div class="footer-grid">
+    <div class="col1">
+      <div class="logo" style="margin-bottom:.75rem">
+        <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l-3 4H4l4 3-2 7 6-4 6 4-2-7 4-3h-5z"/></svg></div>
+        <span style="color:#fff">MedCare<span style="color:#14b8a6">+</span></span>
+      </div>
+      <p>Compassionate, modern healthcare for you and your family. Book appointments online with secure eSewa payments.</p>
+    </div>
+    <div><h4>Visit Us</h4><p>Kupondole, Lalitpur<br>Kathmandu, Nepal</p></div>
+    <div><h4>Contact</h4><p>+977 01 4000000<br>hello@medcareclinic.com.np</p></div>
+    <div><h4>Hours</h4><p>Sun – Fri: 8:00 AM – 7:00 PM<br>Saturday: 9:00 AM – 2:00 PM</p></div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> MedCare Clinic. All rights reserved.</div>
+</footer>
+
+<!-- ============== LIGHTBOX ============== -->
+<div class="lightbox hidden" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-card" onclick="event.stopPropagation()">
+    <div class="lightbox-head">
+      <div>
+        <div class="kicker" id="lbKicker">Image</div>
+        <div class="name" id="lbName">—</div>
+      </div>
+      <button class="lightbox-close" onclick="closeLightbox()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-img"><img id="lbImg" src="" alt="" /></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   MEDCARE CLINIC — Single-file SPA
+   Simulates Flask backend using localStorage + base64 files
+   ============================================================ */
+
+/* ---------- STORE (simulates SQLite) ---------- */
+const DB_KEY = "clinic_db_appointments";
+const SESSION_KEY = "clinic_admin_session";
+const COUNTER_KEY = "clinic_db_counter";
+
+const store = {
+  list() {
+    try { return JSON.parse(localStorage.getItem(DB_KEY) || "[]"); } catch { return []; }
+  },
+  save(list) { localStorage.setItem(DB_KEY, JSON.stringify(list)); },
+  auth: {
+    isLoggedIn() { return localStorage.getItem(SESSION_KEY) === "1"; },
+    login(u, p) { if (u === "admin" && p === "mypassword123") { localStorage.setItem(SESSION_KEY, "1"); return true; } return false; },
+    logout() { localStorage.removeItem(SESSION_KEY); },
+  },
+  secureFileName(name) {
+    const ext = name.includes(".") ? name.slice(name.lastIndexOf(".")) : "";
+    const uuid = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10) + "-" + Math.random().toString(36).slice(2,10);
+    return uuid + "_" + name.replace(/[^a-zA-Z0-9._-]/g, "_") + ext;
+  },
+  fileToDataUrl(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result);
+      r.onerror = () => rej(r.error);
+      r.readAsDataURL(file);
+    });
+  }
+};
+
+/* ---------- ROUTER ---------- */
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, "");
+  if (h.startsWith("success/")) { const id = Number(h.split("/")[1]); if (!Number.isNaN(id)) return { name: "success", id }; }
+  if (h === "admin-login") return { name: "login" };
+  if (h === "admin") return { name: "admin" };
+  return { name: "home" };
+}
+function navigate(target) {
+  if (target === "home") location.hash = "/";
+  else if (target.name) location.hash = "/" + target.name;
+}
+window.addEventListener("hashchange", render);
+
+/* ---------- SERVICES / DOCTORS DATA ---------- */
+const SERVICES = [
+  { name:"General Checkup", desc:"Comprehensive health assessment covering vitals, history, and preventive care.", icon:"🩺", price:"Rs. 800", color:"linear-gradient(135deg,#14b8a6,#06b6d4)" },
+  { name:"Dental Checkup", desc:"Professional oral exam, cleaning, and treatment planning by certified dentists.", icon:"🦷", price:"Rs. 1,200", color:"linear-gradient(135deg,#0ea5e9,#3b82f6)" },
+  { name:"Eye Examination", desc:"Detailed vision and eye-health evaluation with modern diagnostic equipment.", icon:"👁️", price:"Rs. 1,000", color:"linear-gradient(135deg,#6366f1,#8b5cf6)" },
+  { name:"Blood Test", desc:"Routine and specialized pathology tests with fast, accurate results.", icon:"🧪", price:"Rs. 600", color:"linear-gradient(135deg,#f43f5e,#ec4899)" },
+  { name:"ECG Test", desc:"Electrocardiogram for heart rhythm and cardiovascular health screening.", icon:"❤️", price:"Rs. 900", color:"linear-gradient(135deg,#ef4444,#f43f5e)" },
+  { name:"Vaccination", desc:"Routine and travel vaccines administered by trained clinicians.", icon:"💉", price:"Rs. 500+", color:"linear-gradient(135deg,#10b981,#14b8a6)" },
+];
+const DOCTORS = [
+  { name:"Dr. Aarav Sharma", qualification:"MBBS, MD (Internal Medicine)", address:"Pulchowk, Lalitpur", citizenship_no:"27-04-77-12345", specialty:"General Physician", initials:"AS", accent:"linear-gradient(135deg,#5eead4,#06b6d4)" },
+  { name:"Dr. Priya Adhikari", qualification:"BDS, MDS (Orthodontics)", address:"Maharajgunj, Kathmandu", citizenship_no:"32-05-88-67890", specialty:"Dentist", initials:"PA", accent:"linear-gradient(135deg,#7dd3fc,#6366f1)" },
+  { name:"Dr. Rohan Gurung", qualification:"MBBS, MS (Ophthalmology)", address:"Baluwatar, Kathmandu", citizenship_no:"21-03-75-24680", specialty:"Ophthalmologist", initials:"RG", accent:"linear-gradient(135deg,#a78bfa,#8b5cf6)" },
+  { name:"Dr. Sneha Rai", qualification:"MBBS, MD (Cardiology)", address:"Norbu Tole, Lalitpur", citizenship_no:"44-06-90-13579", specialty:"Cardiologist", initials:"SR", accent:"linear-gradient(135deg,#fb7185,#ec4899)" },
+];
+const TIME_SLOTS = ["09:00 AM","09:30 AM","10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM","02:00 PM","02:30 PM","03:00 PM","03:30 PM","04:00 PM","04:30 PM","05:00 PM","05:30 PM","06:00 PM"];
+
+/* ---------- QR CODE (decorative SVG) ---------- */
+function buildQR() {
+  const size = 33;
+  const cells = [];
+  let seed = 0;
+  for (const c of "MEDCARE-ESewa-9803456789") seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+  function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0xffffffff; }
+  for (let r = 0; r < size; r++) { cells[r] = []; for (let c = 0; c < size; c++) cells[r][c] = rand() > 0.5; }
+  const drawFinder = (r0, c0) => {
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+      const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+      cells[r0+r][c0+c] = onBorder || inCenter;
+    }
+  };
+  drawFinder(0,0); drawFinder(0,size-7); drawFinder(size-7,0);
+  let svg = `<svg viewBox="0 0 ${size} ${size}" class="qr-svg" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="white"/>`;
+  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++)
+    if (cells[r][c]) svg += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0f172a"/>`;
+  svg += `</svg>`;
+  return svg;
+}
+
+/* ---------- HELPERS ---------- */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const today = new Date().toISOString().slice(0,10);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+
+/* ---------- HOME PAGE ---------- */
+function renderHome() {
+  const main = $("#main");
+  main.innerHTML = `
+    ${renderHero()}
+    <section class="section" id="services">${renderServices()}</section>
+    <section class="section team-bg" id="team">${renderTeam()}</section>
+    <section class="section" id="booking">${renderBooking()}</section>
+  `;
+  bindHome();
+}
+
+function renderHero() {
+  return `
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="hero-badge"><span class="dot"></span>Now accepting online appointments</span>
+        <h1>Quality healthcare, <span class="grad">just a click away.</span></h1>
+        <p class="lead">Book appointments with our specialist doctors, upload your citizenship card, and pay securely via eSewa — all from the comfort of your home.</p>
+        <div class="hero-cta">
+          <a href="#booking" class="btn-primary">Book Appointment →</a>
+          <a href="#services" class="btn-ghost">Explore Services</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">15+</div><div class="stat-lbl">Years Experience</div></div>
+          <div><div class="stat-num">20k+</div><div class="stat-lbl">Happy Patients</div></div>
+          <div><div class="stat-num">4.9★</div><div class="stat-lbl">Patient Rating</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div>
+            <div class="kicker" style="font-size:.75rem;font-weight:600;color:#0d9488;letter-spacing:.15em">YOUR HEALTH, OUR PRIORITY</div>
+            <div style="margin-top:.5rem;font-size:1.5rem;font-weight:700;color:#0f172a">Compassionate Care</div>
+            <div style="font-size:.875rem;color:#64748b">Modern diagnostics. Trusted clinicians.</div>
+          </div>
+          <div class="hero-card-grid">
+            <div>🩺</div><div>🦷</div><div>👁️</div><div>❤️</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;color:#64748b">
+            <span>Licensed Clinic</span><span>Nepal Govt. Approved</span>
+          </div>
+        </div>
+        <div class="float-chip">
+          <div class="ic"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <div><div class="t">Verified Doctors</div><div class="s">Govt. registered</div></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderServices() {
+  return `
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">OUR SERVICES</div>
+        <h2 class="section-title">Comprehensive care for every need</h2>
+        <p class="section-sub">From routine checkups to specialized treatments, our clinic offers a full spectrum of medical services.</p>
+      </div>
+      <div class="services-grid">
+        ${SERVICES.map(s => `
+          <div class="svc">
+            <div class="svc-ic" style="background:${s.color}">${s.icon}</div>
+            <h3>${s.name}</h3>
+            <p>${s.desc}</p>
+            <div class="svc-foot">
+              <span class="svc-price">${s.price}</span>
+              <a href="#booking" class="svc-link">Book →</a>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+
+function renderTeam() {
+  return `
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">MEDICAL TEAM</div>
+        <h2 class="section-title">Meet our specialist doctors</h2>
+        <p class="section-sub">A team of experienced, government-registered physicians committed to your well-being.</p>
+      </div>
+      <div class="doctor-grid">
+        ${DOCTORS.map(d => `
+          <div class="doctor">
+            <div class="doc-avatar" style="background:${d.accent}">${d.initials}</div>
+            <h3 class="doc-name">${d.name}</h3>
+            <div class="doc-spec">${d.specialty}</div>
+            <p class="doc-qual">${d.qualification}</p>
+            <div class="doc-meta">
+              <div class="pin">📍 ${d.address}</div>
+              <div class="id">🪪 <span class="mono">${d.citizenship_no}</span></div>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>`;
+}
+
+let formState = {
+  citizenship_no:"", fullname:"", service:"", address:"",
+  appointment_date:"", appointment_time:"",
+  citizenship_image:null, payment_image:null
+};
+let formErrors = {};
+
+function renderBooking() {
+  return `
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">BOOK NOW</div>
+      <h2 class="section-title">Schedule your appointment</h2>
+      <p class="section-sub">Fill in your details, upload required documents, and complete payment via eSewa.</p>
+    </div>
+    <div class="booking-grid">
+      <aside>
+        <div class="esewa-card">
+          <div class="esewa-head">
+            <div class="esewa-head-row">
+              <div class="mark">e</div>
+              <div><div class="t">eSewa Payment</div><div class="s">Secure digital wallet</div></div>
+            </div>
+          </div>
+          <div class="esewa-body">
+            <div class="qr-wrap"><div class="qr-img">${buildQR()}</div></div>
+            <div class="esewa-id-box">
+              <div class="lbl">eSewa ID</div>
+              <div class="val">9803456789</div>
+            </div>
+            <ol class="esewa-steps">
+              <li><span class="n">1.</span> Scan the QR code with the eSewa app.</li>
+              <li><span class="n">2.</span> Pay the appointment fee.</li>
+              <li><span class="n">3.</span> Take a screenshot of the successful payment.</li>
+              <li><span class="n">4.</span> Upload it in the form to the right.</li>
+            </ol>
+          </div>
+        </div>
+      </aside>
+      <div>
+        <form id="bookingForm" class="form-card" novalidate>
+          <div id="networkErr"></div>
+          <div class="form-row">
+            <label class="form-full">
+              <span class="form-lbl">Citizenship Number <req>*</req></span>
+              <input class="input ${formErrors.citizenship_no ? "err" : ""}" name="citizenship_no" value="${escapeHtml(formState.citizenship_no)}" placeholder="e.g. 27-04-77-12345" />
+              ${formErrors.citizenship_no ? `<span class="err-txt">${escapeHtml(formErrors.citizenship_no)}</span>` : ""}
+            </label>
+            <label class="form-full">
+              <span class="form-lbl">Full Name <req>*</req></span>
+              <input class="input ${formErrors.fullname ? "err" : ""}" name="fullname" value="${escapeHtml(formState.fullname)}" placeholder="Your full name" />
+              ${formErrors.fullname ? `<span class="err-txt">${escapeHtml(formErrors.fullname)}</span>` : ""}
+            </label>
+          </div>
+          <label class="form-full" style="margin-top:1.25rem">
+            <span class="form-lbl">Service <req>*</req></span>
+            <select class="select ${formErrors.service ? "err" : ""}" name="service">
+              <option value="">— Select a service —</option>
+              ${SERVICES.map(s => `<option value="${s.name}" ${formState.service === s.name ? "selected" : ""}>${s.name} — ${s.price}</option>`).join("")}
+            </select>
+            ${formErrors.service ? `<span class="err-txt">${escapeHtml(formErrors.service)}</span>` : ""}
+          </label>
+          <label class="form-full" style="margin-top:1.25rem">
+            <span class="form-lbl">Address <req>*</req></span>
+            <textarea class="input ${formErrors.address ? "err" : ""}" name="address" rows="2" placeholder="Street, city, district">${escapeHtml(formState.address)}</textarea>
+            ${formErrors.address ? `<span class="err-txt">${escapeHtml(formErrors.address)}</span>` : ""}
+          </label>
+          <div class="form-row" style="margin-top:1.25rem">
+            <label class="form-full">
+              <span class="form-lbl">Appointment Date <req>*</req></span>
+              <input type="date" min="${today}" class="input ${formErrors.appointment_date ? "err" : ""}" name="appointment_date" value="${escapeHtml(formState.appointment_date)}" />
+              ${formErrors.appointment_date ? `<span class="err-txt">${escapeHtml(formErrors.appointment_date)}</span>` : ""}
+            </label>
+            <label class="form-full">
+              <span class="form-lbl">Appointment Time <req>*</req></span>
+              <select class="select ${formErrors.appointment_time ? "err" : ""}" name="appointment_time">
+                <option value="">— Select a slot —</option>
+                ${TIME_SLOTS.map(t => `<option value="${t}" ${formState.appointment_time === t ? "selected" : ""}>${t}</option>`).join("")}
+              </select>
+              ${formErrors.appointment_time ? `<span class="err-txt">${escapeHtml(formErrors.appointment_time)}</span>` : ""}
+            </label>
+          </div>
+          <div class="form-row" style="margin-top:1.25rem">
+            ${fileField("citizenship_image", "Citizenship Card Image", formState.citizenship_image, formErrors.citizenship_image)}
+            ${fileField("payment_image", "eSewa Payment Screenshot", formState.payment_image, formErrors.payment_image)}
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn" style="margin-top:1.5rem">Submit Appointment</button>
+          <p class="form-disclaimer">By submitting, you agree to our terms. Your data is stored securely.</p>
+        </form>
+      </div>
+    </div>
+  </div>`;
+}
+
+function fileField(key, label, file, err) {
+  const has = file ? "has-file" : "";
+  const errCls = err ? "err" : "";
+  return `
+  <label class="form-full">
+    <span class="form-lbl">${label} <req>*</req></span>
+    <div class="file-box ${has} ${errCls}" id="box_${key}">
+      <input type="file" accept="image/*" data-key="${key}" />
+      <div class="ic">${file ? `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12"/></svg>`}</div>
+      <div class="file-info">
+        ${file ? `<div class="name">${escapeHtml(file.name)}</div><div class="size">${(file.size/1024).toFixed(1)} KB · click to change</div>` : `<div class="name">Click to upload</div><div class="size">PNG or JPG, up to 5MB</div>`}
+      </div>
+    </div>
+    ${err ? `<span class="err-txt">${escapeHtml(err)}</span>` : ""}
+  </label>`;
+}
+
+function bindHome() {
+  const form = $("#bookingForm");
+  if (!form) return;
+  // restore file display from state
+  ["citizenship_image","payment_image"].forEach(k => {
+    const inp = form.querySelector(`input[type=file][data-key="${k}"]`);
+    if (formState[k]) inp.files = new File([formState[k]], formState[k].name, {type: formState[k].type});
+  });
+  form.querySelectorAll('input[name="citizenship_no"], input[name="fullname"], textarea[name="address"], select[name="service"], input[name="appointment_date"], select[name="appointment_time"]').forEach(el => {
+    el.addEventListener("input", e => {
+      formState[e.target.name] = e.target.value;
+      formErrors[e.target.name] = undefined;
+      renderBooking();
+      // restore file inputs after rerender
+      ["citizenship_image","payment_image"].forEach(k => {
+        const inp = $("#bookingForm")?.querySelector(`input[type=file][data-key="${k}"]`);
+        if (inp && formState[k]) inp.files = new File([formState[k]], formState[k].name, {type: formState[k].type});
+      });
+    });
+  });
+  form.querySelectorAll('input[type=file]').forEach(inp => {
+    inp.addEventListener("change", e => {
+      const f = e.target.files?.[0] ?? null;
+      formState[inp.dataset.key] = f;
+      formErrors[inp.dataset.key] = undefined;
+      renderBooking();
+      const newInp = $("#bookingForm")?.querySelector(`input[type=file][data-key="${inp.dataset.key}"]`);
+      if (newInp && f) newInp.files = new File([f], f.name, {type: f.type});
+    });
+  });
+  form.addEventListener("submit", handleSubmit);
+}
+
+async function handleSubmit(ev) {
+  ev.preventDefault();
+  const form = ev.target;
+  formErrors = {};
+  // gather
+  formState.citizenship_no = form.citizenship_no.value.trim();
+  formState.fullname = form.fullname.value.trim();
+  formState.service = form.service.value;
+  formState.address = form.address.value.trim();
+  formState.appointment_date = form.appointment_date.value;
+  formState.appointment_time = form.appointment_time.value;
+  // re-pull files
+  ["citizenship_image","payment_image"].forEach(k => {
+    const inp = form.querySelector(`input[type=file][data-key="${k}"]`);
+    formState[k] = inp?.files?.[0] ?? null;
+  });
+
+  // validate
+  if (!formState.citizenship_no) formErrors.citizenship_no = "Citizenship number is required";
+  else if (!/^[A-Za-z0-9-]{4,}$/.test(formState.citizenship_no)) formErrors.citizenship_no = "Enter a valid citizenship number";
+  if (!formState.fullname) formErrors.fullname = "Full name is required";
+  if (!formState.service) formErrors.service = "Please select a service";
+  if (!formState.address) formErrors.address = "Address is required";
+  if (!formState.appointment_date) formErrors.appointment_date = "Please pick a date";
+  else if (formState.appointment_date < today) formErrors.appointment_date = "Date cannot be in the past";
+  if (!formState.appointment_time) formErrors.appointment_time = "Please pick a time";
+  if (!formState.citizenship_image) formErrors.citizenship_image = "Citizenship card image is required";
+  if (!formState.payment_image) formErrors.payment_image = "Payment screenshot is required";
+
+  $("#networkErr").innerHTML = "";
+  if (Object.keys(formErrors).length) { renderBooking(); return; }
+
+  const btn = $("#submitBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Submitting…';
+
+  try {
+    await new Promise(r => setTimeout(r, 900));
+    const citizenship_data = await store.fileToDataUrl(formState.citizenship_image);
+    const payment_data = await store.fileToDataUrl(formState.payment_image);
+    const citizenship_fname = store.secureFileName(formState.citizenship_image.name);
+    const payment_fname = store.secureFileName(formState.payment_image.name);
+
+    const list = store.list();
+    const counter = Number(localStorage.getItem(COUNTER_KEY) || "0") + 1;
+    localStorage.setItem(COUNTER_KEY, String(counter));
+    const appt = {
+      id: counter,
+      citizenship_no: formState.citizenship_no,
+      fullname: formState.fullname,
+      service: formState.service,
+      address: formState.address,
+      appointment_date: formState.appointment_date,
+      appointment_time: formState.appointment_time,
+      citizenship_image: citizenship_data,
+      payment_image: payment_data,
+      citizenship_filename: citizenship_fname,
+      payment_filename: payment_fname,
+      payment_status: "Pending",
+      booking_status: "Pending",
+      created_at: new Date().toISOString(),
+    };
+    list.push(appt);
+    store.save(list);
+
+    // reset
+    formState = { citizenship_no:"", fullname:"", service:"", address:"", appointment_date:"", appointment_time:"", citizenship_image:null, payment_image:null };
+    location.hash = `/success/${counter}`;
+  } catch (err) {
+    $("#networkErr").innerHTML = `<div class="alert alert-err"><svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg><span>Unable to connect to the server. Please check your connection and try again.</span></div>`;
+    btn.disabled = false;
+    btn.innerHTML = "Submit Appointment";
+  }
+}
+
+/* ---------- SUCCESS PAGE ---------- */
+function renderSuccess(id) {
+  $("#footer").style.display = "block";
+  $("#main").innerHTML = `
+    <div class="success-wrap">
+      <div class="success-card">
+        <div class="success-head">
+          <div class="ring"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+          <h1>Appointment Submitted Successfully</h1>
+          <p>Your booking request has been received and is pending review.</p>
+        </div>
+        <div class="success-body">
+          <p class="lbl">Your Appointment ID is</p>
+          <div class="appt-id">#${String(id).padStart(5,"0")}</div>
+          <p class="warning"><span class="icon">⚠️</span>Please save this ID for future reference. You will need it to track your appointment status.</p>
+          <button class="btn-primary" onclick="location.hash='/'">Book Another Appointment</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------- ADMIN LOGIN ---------- */
+function renderLogin() {
+  $("#footer").style.display = "none";
+  $("#main").innerHTML = `
+    <div class="admin-shell">
+      <div class="admin-card">
+        <button class="admin-back" onclick="location.hash='/'">← Back to home</button>
+        <div class="admin-logo"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
+        <h1 class="admin-title">Admin Sign In</h1>
+        <p class="admin-sub">Restricted area · authorized personnel only</p>
+        <form id="loginForm" style="margin-top:2rem;display:flex;flex-direction:column;gap:1rem">
+          <label class="form-full"><span class="form-lbl">Username</span><input class="input" name="username" placeholder="admin" autocomplete="username" /></label>
+          <label class="form-full"><span class="form-lbl">Password</span><input class="input" type="password" name="password" placeholder="••••••••" autocomplete="current-password" /></label>
+          <div id="loginErr"></div>
+          <button type="submit" class="submit-btn" id="loginBtn">Sign In</button>
+        </form>
+        <div class="admin-hint">🔒 Demo credentials: <code>admin</code> / <code>mypassword123</code></div>
+      </div>
+    </div>`;
+  $("#loginForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const u = ev.target.username.value.trim();
+    const p = ev.target.password.value;
+    $("#loginErr").innerHTML = "";
+    const btn = $("#loginBtn");
+    btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Signing in…';
+    await new Promise(r => setTimeout(r, 500));
+    if (store.auth.login(u, p)) { location.hash = "/admin"; }
+    else { $("#loginErr").innerHTML = `<div class="alert alert-err"><svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 6zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg><span>Invalid username or password</span></div>`; btn.disabled = false; btn.innerHTML = "Sign In"; }
+  });
+}
+
+/* ---------- ADMIN DASHBOARD ---------- */
+let dashState = { filter: "all", search: "" };
+
+function renderAdmin() {
+  if (!store.auth.isLoggedIn()) { location.hash = "/admin-login"; return; }
+  $("#footer").style.display = "none";
+  const appts = store.list().slice().sort((a,b) => b.id - a.id);
+  const stats = {
+    total: appts.length,
+    pending: appts.filter(a => a.booking_status === "Pending").length,
+    booked: appts.filter(a => a.booking_status === "Booked").length,
+    rejected: appts.filter(a => a.booking_status === "Rejected").length,
+  };
+  const filtered = appts.filter(a => {
+    if (dashState.filter !== "all" && a.booking_status !== dashState.filter) return false;
+    if (dashState.search.trim()) {
+      const q = dashState.search.trim().toLowerCase();
+      return a.fullname.toLowerCase().includes(q) || a.citizenship_no.toLowerCase().includes(q) || a.service.toLowerCase().includes(q) || String(a.id).includes(q);
+    }
+    return true;
+  });
+
+  $("#main").innerHTML = `
+    <div class="dash">
+      <div class="dash-head">
+        <div>
+          <h1 class="dash-title">Admin Dashboard</h1>
+          <p class="dash-sub">Manage and review clinic appointments</p>
+        </div>
+        <div class="dash-actions">
+          <button class="btn-back" onclick="location.hash='/'">← Back to site</button>
+          <button class="btn-logout" onclick="store.auth.logout();location.hash='/admin-login'">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-icon" style="background:linear-gradient(135deg,#334155,#0f172a)">📋</div><div><div class="stat-lbl">Total</div><div class="stat-val">${stats.total}</div></div></div>
+          <div class="stat"><div class="stat-icon" style="background:linear-gradient(135deg,#f59e0b,#f97316)">⏳</div><div><div class="stat-lbl">Pending</div><div class="stat-val">${stats.pending}</div></div></div>
+          <div class="stat"><div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#0d9488)">✓</div><div><div class="stat-lbl">Booked</div><div class="stat-val">${stats.booked}</div></div></div>
+          <div class="stat"><div class="stat-icon" style="background:linear-gradient(135deg,#f43f5e,#ec4899)">✕</div><div><div class="stat-lbl">Rejected</div><div class="stat-val">${stats.rejected}</div></div></div>
+        </div>
+        <div class="dash-panel">
+          <div class="dash-toolbar">
+            <div class="tabs">
+              ${["all","Pending","Booked","Rejected"].map(f => `<button class="tab ${dashState.filter===f?"active":""}" data-filter="${f}">${f==="all"?"All":f}</button>`).join("")}
+            </div>
+            <input class="search" id="searchInput" placeholder="Search name, ID, service…" value="${escapeHtml(dashState.search)}" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>ID</th><th>Patient Name</th><th>Service</th><th>Date</th><th>Time</th>
+                <th>Citizenship</th><th>Payment Proof</th><th>Payment</th><th>Booking</th><th>Action</th>
+              </tr></thead>
+              <tbody>
+                ${filtered.length === 0 ? `<tr><td colspan="10"><div class="empty"><div class="icon">📭</div><div style="font-weight:600;color:#334155">No appointments found</div><div style="font-size:.875rem;margin-top:.25rem">${appts.length===0?"Submitted appointments will appear here.":"Try adjusting your filters."}</div></div></td></tr>` :
+                filtered.map(a => `
+                  <tr>
+                    <td class="mono" style="font-weight:600;color:#0f172a">#${String(a.id).padStart(5,"0")}</td>
+                    <td><div class="patient">${escapeHtml(a.fullname)}</div><div class="mono meta">${escapeHtml(a.citizenship_no)}</div></td>
+                    <td>${escapeHtml(a.service)}</td>
+                    <td style="white-space:nowrap">${escapeHtml(a.appointment_date)}</td>
+                    <td style="white-space:nowrap">${escapeHtml(a.appointment_time)}</td>
+                    <td>${thumbBtn("Citizenship", a.citizenship_image, "citizenship")}</td>
+                    <td>${thumbBtn("Payment", a.payment_image, "payment")}</td>
+                    <td>${badge(a.payment_status)}</td>
+                    <td>${badge(a.booking_status)}</td>
+                    <td>
+                      <div class="row-action">
+                        <button class="act-btn act-approve" data-id="${a.id}" data-act="approve" ${a.booking_status==="Booked"?"disabled":""}>
+                          ${a.booking_status==="Booked"?"✓ Done":'<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'} Approve
+                        </button>
+                        <button class="act-btn act-reject" data-id="${a.id}" data-act="reject" ${a.booking_status==="Rejected"?"disabled":""}>
+                          ${a.booking_status==="Rejected"?"✕ Done":'<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>'} Reject
+                        </button>
+                      </div>
+                    </td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // bind
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { dashState.filter = t.dataset.filter; renderAdmin(); }));
+  const si = $("#searchInput");
+  si.addEventListener("input", e => { dashState.search = e.target.value; renderAdmin(); si.focus(); si.setSelectionRange(si.value.length, si.value.length); });
+  document.querySelectorAll(".row-action .act-btn").forEach(b => b.addEventListener("click", async () => {
+    const id = Number(b.dataset.id);
+    const act = b.dataset.act;
+    b.disabled = true; b.innerHTML = '<span class="act-spinner"></span> …';
+    await new Promise(r => setTimeout(r, 400));
+    if (act === "approve") {
+      const list = store.list(); const i = list.findIndex(x => x.id === id);
+      if (i >= 0) { list[i].payment_status = "Approved"; list[i].booking_status = "Booked"; store.save(list); }
+    } else {
+      const list = store.list(); const i = list.findIndex(x => x.id === id);
+      if (i >= 0) { list[i].payment_status = "Rejected"; list[i].booking_status = "Rejected"; store.save(list); }
+    }
+    renderAdmin();
+  }));
+  document.querySelectorAll(".thumb").forEach(t => t.addEventListener("click", () => {
+    openLightbox(t.dataset.type, t.dataset.url, t.dataset.name);
+  }));
+}
+
+function badge(s) {
+  const map = { Pending:["#fef3c7","#92400e","#fde68a"], Approved:["#d1fae5","#065f46","#6ee7b7"], Booked:["#d1fae5","#065f46","#6ee7b7"], Rejected:["#ffe4e6","#9f1239","#fda4af"] };
+  const [bg, fg, ring] = map[s] || map.Pending;
+  return `<span class="badge" style="background:${bg};color:${fg};box-shadow:inset 0 0 0 1px ${ring}"><span class="dot" style="background:${fg}"></span>${s}</span>`;
+}
+
+function thumbBtn(label, src, type) {
+  if (!src) return `<div class="thumb-fallback" title="${label}"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>`;
+  return `<div class="thumb" data-type="${type}" data-url="${src}" data-name="${escapeHtml(label)}" title="View ${label}"><img src="${src}" alt="${label}"/></div>`;
+}
+
+function openLightbox(type, url, name) {
+  $("#lbKicker").textContent = type === "citizenship" ? "Citizenship Card" : "Payment Screenshot";
+  $("#lbName").textContent = name;
+  $("#lbImg").src = url;
+  $("#lightbox").classList.remove("hidden");
+}
+function closeLightbox() { $("#lightbox").classList.add("hidden"); }
+
+/* ---------- ENTRY ---------- */
+function goAdmin() {
+  if (store.auth.isLoggedIn()) location.hash = "/admin";
+  else location.hash = "/admin-login";
+}
+
+function render() {
+  const route = parseHash();
+  const cta = $("#navCta");
+  cta.textContent = store.auth.isLoggedIn() ? "Dashboard" : "Admin";
+  cta.onclick = goAdmin;
+  if (route.name === "home") renderHome();
+  else if (route.name === "success") renderSuccess(route.id);
+  else if (route.name === "login") renderLogin();
+  else if (route.name === "admin") renderAdmin();
+}
+
+document.addEventListener("DOMContentLoaded", render);
+</script>
+</body>
+</html>
